@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Simple Slider</title>
+<style>
+  body {
+    font-family: Arial;
+    text-align: center;
+  }
+
+  .slider {
+    width: 400px;
+    height: 250px;
+    margin: 50px auto;
+    overflow: hidden;
+    position: relative;
+    border-radius: 10px;
+  }
+
+  .slides {
+    display: flex;
+    width: 1200px;
+    transition: transform 0.5s ease;
+  }
+
+  .slides img {
+    width: 400px;
+    height: 250px;
+  }
+
+  .buttons {
+    margin-top: 10px;
+  }
+
+  button {
+    padding: 8px 15px;
+    margin: 5px;
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+
+<h2>Demo Slider</h2>
+
+<div class="slider">
+  <div class="slides" id="slides">
+    <img src="https://via.placeholder.com/400x250?text=1">
+    <img src="https://via.placeholder.com/400x250?text=2">
+    <img src="https://via.placeholder.com/400x250?text=3">
+  </div>
+</div>
+
+<div class="buttons">
+  <button onclick="prevSlide()">Prev</button>
+  <button onclick="nextSlide()">Next</button>
+</div>
+
+<script>
+  let index = 0;
+  const slides = document.getElementById("slides");
+  const totalSlides = 3;
+
+  function showSlide() {
+    slides.style.transform = `translateX(-${index * 400}px)`;
+  }
+
+  function nextSlide() {
+    index = (index + 1) % totalSlides;
+    showSlide();
+  }
+
+  function prevSlide() {
+    index = (index - 1 + totalSlides) % totalSlides;
+    showSlide();
+  }
+
+  // Auto slide every 3 seconds
+  setInterval(nextSlide, 3000);
+</script>
+
+</body>
+</html>
